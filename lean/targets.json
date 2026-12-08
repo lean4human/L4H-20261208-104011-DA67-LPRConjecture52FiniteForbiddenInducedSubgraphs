@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-104011-DA67-LPRConjecture52FiniteForbiddenInducedSubgraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite family $\\mathcal{F}$ of finite simple graphs such that for every finite edge-maximal triangle-free simple graph $G$ with at least two vertices,\n\n$$\nG\\text{ has }\\mathcal{D}_4\n\\quad\\Longleftrightarrow\\quad\n\\forall F\\in\\mathcal{F},\\; G\\text{ contains no induced copy of }F.\n$$",
+          "title": "Łuczak–Polcyn–Reiher Conjecture 5.2 on finite forbidden induced subgraphs for maximal triangle-free D₄ graphs",
+          "value": "A forbidden induced-subgraph characterization would make $\\mathcal{D}_4$ hereditary under induced subgraphs within the class of finite edge-maximal triangle-free graphs on at least two vertices. The conjecture asks whether a finite list suffices for this characterization."
+        },
+        "zh": {
+          "statement": "是否存在由有限简单图组成的有限族 $\\mathcal{F}$，使得对每个至少有两个顶点的有限极大无三角形简单图 $G$，都有\n\n$$\nG\\text{ 具有性质 }\\mathcal{D}_4\n\\quad\\Longleftrightarrow\\quad\n\\forall F\\in\\mathcal{F},\\; G\\text{ 不含 }F\\text{ 的诱导副本}.\n$$",
+          "title": "Łuczak–Polcyn–Reiher 猜想 5.2：用有限禁诱导子图族刻画极大无三角形图的 D₄ 性质",
+          "value": "若能用禁诱导子图刻画 $\\mathcal{D}_4$，则在至少有两个顶点的有限极大无三角形图之间，取诱导子图会保留性质 $\\mathcal{D}_4$。猜想问有限张禁图是否足以给出这种刻画。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tomasz Łuczak",
+          "Joanna Polcyn",
+          "Christian Reiher"
+        ],
+        "locator": "arXiv:2406.10745v1, §5.1 (Finite graphs), Conjecture 5.2, printed and PDF p. 37. See Definition 1.1 on p. 3 and the class definition in §4.2 on p. 14.",
+        "path": "README.md",
+        "prior_credit": "Łuczak, Polcyn and Reiher posed Conjecture 5.2. Their Lemma 4.2 gives an induced cube obstruction, and Theorem 1.2 gives the Andrásfai–Vega blow-up classification. The cited TrureTuring theorem InducedBasisRefutation.result refutes the entire conjecture via an induced pair of edge-maximal triangle-free graphs of orders 11 and 13.",
+        "revision": "15ff8d97882aa366c72f6dd592998cd72c868e67",
+        "sha256": "5f7078991acf40506779ee57ed9b51fe869686b6535f5fc6cadcf0c79d199164"
+      },
+      "state": "preparing",
+      "target_digest": "31d6461e3cad89fe89f42bd7f5abf419547e4f25d0ee26ac8958bb5fd801fcae"
+    }
+  }
 }
