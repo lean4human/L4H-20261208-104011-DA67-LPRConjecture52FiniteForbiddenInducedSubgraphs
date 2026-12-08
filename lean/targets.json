@@ -24,6 +24,30 @@
           "value": "若能用禁诱导子图刻画 $\\mathcal{D}_4$，则在至少有两个顶点的有限极大无三角形图之间，取诱导子图会保留性质 $\\mathcal{D}_4$。猜想问有限张禁图是否足以给出这种刻画。"
         }
       },
+      "review": {
+        "boundary_cases": "The carrier normal form includes empty families, empty forbidden members and order-two ambient graphs. Repeated sequence entries are counted with multiplicity.",
+        "correspondence": {
+          "conclusion": "D₄ holds exactly when every member of the family has no induced embedding into the ambient graph.",
+          "correspondence": "Choose bijections of the finite index set and all finite vertex sets with their cardinal Fin types. Transport adjacency, edge inclusion, the vertex sequence and its witness, and graph embeddings along the corresponding graph isomorphisms. The paper and Lean then give the same quantifiers and both implications.",
+          "definitions": "Definition 1.1 (p. 3) counts adjacent positions in arbitrary length-3j sequences. §4.2 (p. 14) defines the maximal triangle-free D₄ class. Graph embeddings preserve adjacency and nonadjacency.",
+          "hypotheses": "Finite simple ambient graph, at least two vertices, edge-maximal among triangle-free graphs on its vertex set. The forbidden family is finite and fixed independently of the ambient graph.",
+          "reviewer": "site-review-05WlSQWODUNi8BxspB-SMFVEzEpwz6oaA8hSPMbXaj0",
+          "scope": "Full finitary Conjecture 5.2 in fixed arXiv v1. Conjecture 5.3 separates sequence properties, Question 5.4 concerns degree-threshold blow-ups, and Conjectures 5.6 and 5.7 concern local structure and stabilization on general graphs.",
+          "source_statement": "Conjecture 5.2, p. 37 of arXiv:2406.10745v1, asks for a finite family of forbidden induced subgraphs characterizing D₄ among finite maximal triangle-free graphs with at least two vertices."
+        },
+        "dependencies": "The frozen target imports Mathlib clique and copy modules and defines HasD directly. The later disproof is a separately verified citation to the fixed TrureTuring declaration.",
+        "domains": "The family has arbitrary finite size t. Each F i has a separate finite order n i. Ambient G ranges over every finite order m with m ≥ 2. Sequence indices range from one to four in Definition 1.1.",
+        "evidence": {
+          "audit_sha256": "75634e20e62bfc59bb401a3552902ec8cfed4f8c8a29b68af5e2992099a8d451",
+          "owner_pull_request": 1,
+          "proposal_sha256": "992f578a70595aa03bdc6adca042cd4cb512f57b734594d54e79f56d16c875f8"
+        },
+        "nonvacuity": "The ambient hypotheses hold for K₂, which satisfies D₄ by the two-vertex counting argument. The separately checked TrureTuring witness exhibits an eligible graph failing D₄.",
+        "preparer": "site-publication-15ff8d97882aa366c72f6dd592998cd72c868e67",
+        "reviewer": "site-review-05WlSQWODUNi8BxspB-SMFVEzEpwz6oaA8hSPMbXaj0",
+        "source_sha256": "5f7078991acf40506779ee57ed9b51fe869686b6535f5fc6cadcf0c79d199164",
+        "target_digest": "31d6461e3cad89fe89f42bd7f5abf419547e4f25d0ee26ac8958bb5fd801fcae"
+      },
       "source": {
         "authors": [
           "Tomasz Łuczak",
@@ -36,7 +60,7 @@
         "revision": "15ff8d97882aa366c72f6dd592998cd72c868e67",
         "sha256": "5f7078991acf40506779ee57ed9b51fe869686b6535f5fc6cadcf0c79d199164"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "31d6461e3cad89fe89f42bd7f5abf419547e4f25d0ee26ac8958bb5fd801fcae"
     }
   }

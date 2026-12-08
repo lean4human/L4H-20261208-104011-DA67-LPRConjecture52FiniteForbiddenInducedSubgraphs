@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite family $\\mathcal{F}$ of finite simple graphs",
+      "id": "finite-forbidden-family",
+      "lean_fragment": "∃ (t : ℕ) (n : Fin t → ℕ) (F : ∀ i, SimpleGraph (Fin (n i))),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every finite edge-maximal triangle-free simple graph $G$ with at least two vertices",
+      "id": "ambient-graphs",
+      "lean_fragment": "∀ (m : ℕ) (G : SimpleGraph (Fin m)),\n      2 ≤ m → Maximal (fun H : SimpleGraph (Fin m) => H.CliqueFree 3) G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each $j\\in\\{1,2,3,4\\}$ and each sequence $(x_1,\\ldots,x_{3j})$ of vertices of $G$",
+      "id": "sequence-property",
+      "lean_fragment": "∀ j : ℕ, 1 ≤ j → j ≤ k → ∀ x : Fin (3 * j) → V,\n    ∃ y : V, j + 1 ≤ (Finset.univ.filter fun i => G.Adj y (x i)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\forall F\\in\\mathcal{F},\\; G\\text{ contains no induced copy of }F.",
+      "id": "avoidance-equivalence",
+      "lean_fragment": "LPRInducedBasis.HasD G 4 ↔ ∀ i, ¬ Nonempty (F i ↪g G)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-15ff8d97882aa366c72f6dd592998cd72c868e67",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the full finite-family characterization in finite-cardinal form and formalizes the repeated-position count from Definition 1.1.",
+      "credit": "Tomasz Łuczak, Joanna Polcyn and Christian Reiher posed Conjecture 5.2 in Strong Brandt–Thomassé Theorems, arXiv:2406.10745v1, 15 June 2024. TrureTuring formalizes the later refutation as InducedBasisRefutation.result.",
+      "motivation": "The paper records individual forbidden induced subgraphs for the D₄ class. A characterization by a finite family would force D₄ to be inherited whenever an induced subgraph also meets the maximal triangle-free hypotheses.",
+      "statement": "Does there exist a finite family $\\mathcal{F}$ of finite simple graphs such that for every finite edge-maximal triangle-free simple graph $G$ with at least two vertices,\n\n$$\nG\\text{ has }\\mathcal{D}_4\n\\quad\\Longleftrightarrow\\quad\n\\forall F\\in\\mathcal{F},\\; G\\text{ contains no induced copy of }F.\n$$",
+      "title": "Łuczak–Polcyn–Reiher Conjecture 5.2 on finite forbidden induced subgraphs for maximal triangle-free D₄ graphs"
+    },
+    "zh": {
+      "contribution": "Lean 题面用有限基数标号表达完整的有限禁图族刻画，并按定义 1.1 对顶点序列逐位置计数。",
+      "credit": "猜想由 Tomasz Łuczak、Joanna Polcyn 和 Christian Reiher 在 2024 年 6 月 15 日的《Strong Brandt–Thomassé Theorems》arXiv:2406.10745v1 中提出。后续形式化否证见 TrureTuring 的 InducedBasisRefutation.result。",
+      "motivation": "原论文给出了 D₄ 类中的若干禁诱导子图。若存在完整的禁图族刻画，则有限极大无三角形图的诱导子图只要仍满足同样的图类条件，就应继承 D₄。",
+      "statement": "是否存在由有限简单图组成的有限族 $\\mathcal{F}$，使得对每个至少有两个顶点的有限极大无三角形简单图 $G$，都有\n\n$$\nG\\text{ 具有性质 }\\mathcal{D}_4\n\\quad\\Longleftrightarrow\\quad\n\\forall F\\in\\mathcal{F},\\; G\\text{ 不含 }F\\text{ 的诱导副本}.\n$$",
+      "title": "Łuczak–Polcyn–Reiher 猜想 5.2：用有限禁诱导子图族刻画极大无三角形图的 D₄ 性质"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-104011-DA67-LPRConjecture52FiniteForbiddenInducedSubgraphs",
+  "review_scope": {
+    "boundary_cases": "The carrier normal form includes empty families, empty forbidden members and order-two ambient graphs. Repeated sequence entries are counted with multiplicity.",
+    "correspondence": {
+      "conclusion": "D₄ holds exactly when every member of the family has no induced embedding into the ambient graph.",
+      "correspondence": "Choose bijections of the finite index set and all finite vertex sets with their cardinal Fin types. Transport adjacency, edge inclusion, the vertex sequence and its witness, and graph embeddings along the corresponding graph isomorphisms. The paper and Lean then give the same quantifiers and both implications.",
+      "definitions": "Definition 1.1 (p. 3) counts adjacent positions in arbitrary length-3j sequences. §4.2 (p. 14) defines the maximal triangle-free D₄ class. Graph embeddings preserve adjacency and nonadjacency.",
+      "hypotheses": "Finite simple ambient graph, at least two vertices, edge-maximal among triangle-free graphs on its vertex set. The forbidden family is finite and fixed independently of the ambient graph.",
+      "reviewer": "site-review-05WlSQWODUNi8BxspB-SMFVEzEpwz6oaA8hSPMbXaj0",
+      "scope": "Full finitary Conjecture 5.2 in fixed arXiv v1. Conjecture 5.3 separates sequence properties, Question 5.4 concerns degree-threshold blow-ups, and Conjectures 5.6 and 5.7 concern local structure and stabilization on general graphs.",
+      "source_statement": "Conjecture 5.2, p. 37 of arXiv:2406.10745v1, asks for a finite family of forbidden induced subgraphs characterizing D₄ among finite maximal triangle-free graphs with at least two vertices."
+    },
+    "dependencies": "The frozen target imports Mathlib clique and copy modules and defines HasD directly. The later disproof is a separately verified citation to the fixed TrureTuring declaration.",
+    "domains": "The family has arbitrary finite size t. Each F i has a separate finite order n i. Ambient G ranges over every finite order m with m ≥ 2. Sequence indices range from one to four in Definition 1.1.",
+    "nonvacuity": "The ambient hypotheses hold for K₂, which satisfies D₄ by the two-vertex counting argument. The separately checked TrureTuring witness exhibits an eligible graph failing D₄.",
+    "preparer": "site-publication-15ff8d97882aa366c72f6dd592998cd72c868e67",
+    "reviewer": "site-review-05WlSQWODUNi8BxspB-SMFVEzEpwz6oaA8hSPMbXaj0",
+    "source_sha256": "5f7078991acf40506779ee57ed9b51fe869686b6535f5fc6cadcf0c79d199164",
+    "target_digest": "31d6461e3cad89fe89f42bd7f5abf419547e4f25d0ee26ac8958bb5fd801fcae"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tomasz Łuczak",
+      "Joanna Polcyn",
+      "Christian Reiher"
+    ],
+    "locator": "arXiv:2406.10745v1, §5.1 (Finite graphs), Conjecture 5.2, printed and PDF p. 37. See Definition 1.1 on p. 3 and the class definition in §4.2 on p. 14.",
+    "path": "README.md",
+    "prior_credit": "Łuczak, Polcyn and Reiher posed Conjecture 5.2. Their Lemma 4.2 gives an induced cube obstruction, and Theorem 1.2 gives the Andrásfai–Vega blow-up classification. The cited TrureTuring theorem InducedBasisRefutation.result refutes the entire conjecture via an induced pair of edge-maximal triangle-free graphs of orders 11 and 13.",
+    "revision": "15ff8d97882aa366c72f6dd592998cd72c868e67",
+    "sha256": "5f7078991acf40506779ee57ed9b51fe869686b6535f5fc6cadcf0c79d199164"
+  },
+  "source_digest": "5f7078991acf40506779ee57ed9b51fe869686b6535f5fc6cadcf0c79d199164",
+  "sources": {
+    "README.md": {
+      "sha256": "5f7078991acf40506779ee57ed9b51fe869686b6535f5fc6cadcf0c79d199164"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Combinatorics.SimpleGraph.Copy\n\n/-- The sequence property from Definition 1.1. The filter counts positions. -/\ndef LPRInducedBasis.HasD {V : Type*} (G : SimpleGraph V) (k : ℕ) : Prop :=\n  letI : DecidableRel G.Adj := Classical.decRel _\n  ∀ j : ℕ, 1 ≤ j → j ≤ k → ∀ x : Fin (3 * j) → V,\n    ∃ y : V, j + 1 ≤ (Finset.univ.filter fun i => G.Adj y (x i)).card\n\n/-- Łuczak–Polcyn–Reiher, Conjecture 5.2, in finite-cardinal form. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (t : ℕ) (n : Fin t → ℕ) (F : ∀ i, SimpleGraph (Fin (n i))),\n    ∀ (m : ℕ) (G : SimpleGraph (Fin m)),\n      2 ≤ m → Maximal (fun H : SimpleGraph (Fin m) => H.CliqueFree 3) G →\n        (LPRInducedBasis.HasD G 4 ↔ ∀ i, ¬ Nonempty (F i ↪g G))\n",
+    "state": "preparing",
+    "target_digest": "31d6461e3cad89fe89f42bd7f5abf419547e4f25d0ee26ac8958bb5fd801fcae"
+  },
+  "target_id": "proposition"
+}
