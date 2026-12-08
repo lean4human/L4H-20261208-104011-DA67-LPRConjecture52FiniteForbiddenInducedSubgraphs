@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The family may be empty and a member may have zero vertices. An infinite forbidden graph could never embed into a finite host, so excluding such irrelevant members has no effect.",
+      "clause": "finite-forbidden-family",
+      "conclusion": "One finite family must realize the characterization for every eligible graph.",
+      "definitions": "Fin t indexes the family. Fin (n i) labels the vertices of each finite simple graph independently.",
+      "dependencies": "Finite sets admit cardinal labelings and graph isomorphisms transport induced embeddings.",
+      "hypotheses": "No triangle-freeness, maximality, common order or distinctness condition is imposed on the family members.",
+      "nonvacuity": "A family with a zero-vertex member excludes every host. The two-vertex complete graph has D₄ and so would violate that characterization.",
+      "quantifiers": "The family and all of its graphs are chosen once, before any ambient graph is quantified.",
+      "scope_and_credit": "Łuczak, Polcyn and Reiher ask for this finite family in arXiv:2406.10745v1, §5.1, Conjecture 5.2, p. 37.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ambient orders zero and one are excluded. Order two is included. There is no upper bound on order.",
+      "clause": "ambient-graphs",
+      "conclusion": "The statement covers all eligible finite ambient graphs, independently of the size of the forbidden family.",
+      "definitions": "SimpleGraph has symmetric irreflexive adjacency. CliqueFree 3 excludes triangles. The order on SimpleGraph is adjacency inclusion on a fixed carrier.",
+      "dependencies": "Mathlib SimpleGraph, CliqueFree and Maximal. Graph isomorphisms preserve triangle-freeness and carry eligible edge supersets bijectively.",
+      "hypotheses": "Require m ≥ 2 and membership and maximality within the triangle-free graphs on that same carrier. A missing edge can be added exactly when its addition remains triangle-free.",
+      "nonvacuity": "The complete graph at order two is maximal triangle-free.",
+      "quantifiers": "For every natural order m and every graph on Fin m, the two displayed antecedents imply the equivalence.",
+      "scope_and_credit": "The bound of two and maximal triangle-freeness are explicit in Conjecture 5.2. §4.2 names the D₄ class and §5.1 sets the finite scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both j = 1 and j = 4 are included. Any one occurrence of a vertex contributes independently of other occurrences.",
+      "clause": "sequence-property",
+      "conclusion": "At least j + 1 positions are adjacent to the witness y.",
+      "definitions": "Fin (3 * j) indexes positions. Filtering on adjacency to y and taking the card counts each occurrence. Adjacency symmetry permits the order Adj y (x i).",
+      "dependencies": "Mathlib Finset.filter and card, and symmetry of SimpleGraph.Adj.",
+      "hypotheses": "The sequence map can repeat vertices. The classical adjacency decider supplies the filter and imposes no graph hypothesis.",
+      "nonvacuity": "On the two-vertex complete graph some vertex occurs at least ceil(3j/2) times, which is at least j + 1 for j ≥ 1. The other vertex witnesses the required bound.",
+      "quantifiers": "For every j from one through k and every length-3j vertex sequence there exists a suitable y. The target calls HasD at k = 4.",
+      "scope_and_credit": "Definition 1.1 on p. 3 is the original sequence-count condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Avoidance is automatic for an empty family. A zero-vertex graph embeds into every host.",
+      "clause": "avoidance-equivalence",
+      "conclusion": "D₄ implies avoidance of every F i, and avoidance of all F i implies D₄.",
+      "definitions": "A graph embedding is a vertex injection preserving and reflecting adjacency. Nonempty packages existence of such an embedding.",
+      "dependencies": "Mathlib SimpleGraph.Embedding and composition. The source target has only Mathlib imports. The linked TrureTuring disproof uses an induced inclusion between eligible graphs.",
+      "hypotheses": "Each graph F i is tested against the same eligible G used for the HasD predicate.",
+      "nonvacuity": "The eligible 13-vertex and 11-vertex witnesses make the two directions incompatible. The larger graph satisfies D₄ and the smaller induced graph fails it.",
+      "quantifiers": "For each eligible graph the two directions hold, with avoidance required for every index in the chosen family.",
+      "scope_and_credit": "The class equality in Conjecture 5.2 supplies the biconditional. The paper separately records individual obstructions and gives a structural classification.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "992f578a70595aa03bdc6adca042cd4cb512f57b734594d54e79f56d16c875f8",
+  "repository": "lean4human/L4H-20261208-104011-DA67-LPRConjecture52FiniteForbiddenInducedSubgraphs",
+  "reviewer_operation": "site-review-05WlSQWODUNi8BxspB-SMFVEzEpwz6oaA8hSPMbXaj0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and arXiv v1 give the same existential quantifier for one finite family, universal quantifier over all finite eligible hosts, and both directions of the avoidance characterization. Definition 1.1 supplies the arbitrary sequences, repeated positions, and witness threshold. Finite relabeling preserves every condition. Only the finitary conjecture is registered. The neighboring statements have separate mathematically distinct scopes.",
+  "source_digest": "5f7078991acf40506779ee57ed9b51fe869686b6535f5fc6cadcf0c79d199164",
+  "target_id": "proposition"
+}
